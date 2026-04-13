@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <script src="js/"></script>
+  </head>
+  <body>
+    <header>
+      <ul>
+        <li><a href="#">page1</a></li>
+        <li><a href="#">page2</a></li>
+        <li><a href="#">page3</a></li>
+        <li><a href="#">page4</a></li>
+      </ul>
+    </header>
+    <div id="container">
+      <section class="page1"><h2>PAGE1</h2></section>
+      <section class="page2"><h2>PAGE2</h2></section>
+      <section class="page3"><h2>PAGE3</h2></section>
+      <section class="page4"><h2>PAGE4</h2></section>
+
+      <ul id="navi">
+        <li><span>page1</span></li>
+        <li><span>page2</span></li>
+        <li><span>page3</span></li>
+        <li><span>page4</span></li>
+      </ul>
+    </div>
+    <script>
+      $("header li").on("click", function () {
+        // let page1 = $(".page1").offset().top;
+        // console.log(page1);
+        // let page2 = $(".page2").offset().top;
+        // console.log(page2);
+        // let page3 = $(".page3").offset().top;
+        // console.log(page3);
+        // let page4 = $(".page4").offset().top;
+        // console.log(page4);
+        let i = $(this).index();
+        // console.log(i);
+        let target = $("section").eq(i).offset().top;
+        // console.log(traget);
+
+        $("html, body").stop().animate({ scrollTop: target });
+      });
+    </script>
+  </body>
+</html>

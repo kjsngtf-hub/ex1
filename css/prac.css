@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+/* header */
+header {
+  background-color: #ccc;
+  position: fixed;
+  width: 100%;
+}
+header ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+header ul li {
+  width: calc(100% / 4);
+  /* li 크기를 나누니까 보기 좋게 정렬됐다 */
+}
+header ul li a {
+  width: 100%;
+  padding: 1rem 0px;
+  display: inline-block;
+  /* dipl ilineblock 해야 padding이 먹는다 */
+}
+header ul li:hover {
+  background-color: #000;
+  color: #fff;
+}
+/* container */
+#container {
+  width: 100%;
+  height: 100vh;
+}
+
+#container section {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.page1 {
+  background-image: url(../img/KakaoTalk_20260326_103918160.jpg);
+}
+.page2 {
+  background-image: url(../img/KakaoTalk_20260326_103918160_01.jpg);
+}
+.page3 {
+  background-image: url(../img/KakaoTalk_20260326_103918160_02.jpg);
+}
+.page4 {
+  background-image: url(../img/KakaoTalk_20260326_103918160_03.jpg);
+}
+
+/* navi */
+#navi {
+  position: fixed;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#navi li {
+  width: 5px;
+  height: 20px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  border: 1px solid red;
+}
+#navi li:last-child {
+  margin-bottom: 0px;
+}
+#navi li.on {
+  background-color: red;
+}
+#navi li span {
+  font-size: 0.7rem;
+  position: absolute;
+  right: 20px;
+  /* here it splits */
+  top: 50%;
+  transform: tranlateY(-50px);
+  display: none;
+}
+#navi li.on span {
+  display: block;
+}
+/* page1 */
+.page1 div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+/* 글자가 백그 가운데 오는 새로운 방법 */
+.page1 h2 {
+  margin-bottom: 2rem;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: 0.5s;
+  /* so much funt to watch it disappear */
+}
+.page1 img {
+  width: 500px;
+  height: 200px;
+  object-fit: cover;
+  tranform: translateY(100px);
+  opacity: 0;
+  transition: 0.5s;
+  transition-delay: 0.4s;
+}
+/* page 2 move */
+.page1.on h2 {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.page1.on img {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.page1 {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-evenly;
+}
